@@ -4,13 +4,15 @@ const int screenWidth = 720;
 const int screenHeight = 540;
 
 const int gridLength = 320;
-const float gridWidth = (float) screenWidth / 2 - 160;
-const float gridHeight = (float) screenHeight / 2 - 160;
+const float gridPosX  = (float) screenWidth / 2 - 160;
+const float gridPosY = (float) screenHeight / 2 - 160;
 // ^^ explicit type casting as floating point can lead to loss in precision
+Rectangle grid = {gridPosX, gridPosY, gridLength, gridLength};
 
 
 void drawGrid() {
-  DrawRectangleLines(gridWidth, gridHeight, gridLength, gridLength, WHITE);
+  // DrawRectangleLines(gridWidth, gridHeight, gridLength, gridLength, WHITE);
+  DrawRectangleLinesEx(grid, 10.0, WHITE);
 }
 
 
